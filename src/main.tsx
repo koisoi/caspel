@@ -1,10 +1,5 @@
-import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "app/styles/index.scss";
-import { AppRouter } from "app/routing";
+import { Root } from "app/root";
 
-createRoot(document.getElementById("root")!).render(
-    <StrictMode>
-        <AppRouter />
-    </StrictMode>
-);
+createRoot(document.getElementById("root")!).render(<Root />);

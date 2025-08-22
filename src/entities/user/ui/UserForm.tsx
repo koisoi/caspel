@@ -4,14 +4,14 @@ import {
     Form,
     Input,
     InputNumber,
-    message,
     type FormProps,
 } from "antd";
 import type { User } from "../model/types";
 import classes from "./userForm.module.scss";
 import dayjs from "dayjs";
-import { useEffect } from "react";
+import { useContext, useEffect } from "react";
 import { dateFormat } from "shared/const";
+import { MessageContext } from "shared/store";
 
 type UserFormProps = {
     onFinish?: FormProps<User>["onFinish"];
@@ -20,10 +20,14 @@ type UserFormProps = {
 
 export const UserForm = ({ onFinish, initialValues }: UserFormProps) => {
     const [form] = Form.useForm<User>();
-    const [messageApi, contextHolder] = message.useMessage();
+    const message = useContext(MessageContext);
+
+    if (!message) {
+        throw new Error("Message Context not found");
+    }
 
     const onFinishFailed: FormProps<User>["onFinishFailed"] = () => {
-        messageApi.error(`Форма заполнена неверно`);
+        message.messageApi.error(`Форма заполнена неверно`);
     };
 
     useEffect(() => {
@@ -34,7 +38,6 @@ export const UserForm = ({ onFinish, initialValues }: UserFormProps) => {
 
     return (
         <>
-            {contextHolder}
             <Form
                 form={form}
                 labelCol={{ span: 8 }}

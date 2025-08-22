@@ -1,6 +1,7 @@
 import { DeleteFilled } from "@ant-design/icons";
-import { Button, message, Modal } from "antd";
-import { useState } from "react";
+import { Button, Modal } from "antd";
+import { useContext, useState } from "react";
+import { MessageContext } from "shared/store";
 
 type DeleteConfirmModalProps = {
     onConfirm: () => void;
@@ -8,7 +9,11 @@ type DeleteConfirmModalProps = {
 
 export const DeleteConfirmModal = ({ onConfirm }: DeleteConfirmModalProps) => {
     const [open, setOpen] = useState(false);
-    const [messageApi, contextHolder] = message.useMessage();
+    const message = useContext(MessageContext);
+
+    if (!message) {
+        throw new Error("Message Context не найден");
+    }
 
     const showModal = () => {
         setOpen(true);
@@ -20,13 +25,12 @@ export const DeleteConfirmModal = ({ onConfirm }: DeleteConfirmModalProps) => {
 
     const handleOK = () => {
         onConfirm();
-        messageApi.success("Пользователь успешно удален!");
+        message.messageApi.success("Пользователь успешно удален!");
         setOpen(false);
     };
 
     return (
         <>
-            {contextHolder}
             <Button icon={<DeleteFilled />} onClick={showModal} />
             <Modal
                 title="Подтверждение"

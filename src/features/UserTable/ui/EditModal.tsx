@@ -1,7 +1,8 @@
 import { EditFilled, PlusOutlined } from "@ant-design/icons";
-import { Button, message, Modal } from "antd";
+import { Button, Modal } from "antd";
 import { UserForm, type User } from "entities/user";
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { MessageContext } from "shared/store";
 
 type EditModalProps = {
     mode: "add" | "edit";
@@ -15,7 +16,11 @@ export const EditModal = ({
     submitUser,
 }: EditModalProps) => {
     const [open, setOpen] = useState(false);
-    const [messageApi, contextHolder] = message.useMessage();
+    const message = useContext(MessageContext);
+
+    if (!message) {
+        throw new Error("Message Context not found");
+    }
 
     const showModal = () => {
         setOpen(true);
@@ -27,7 +32,7 @@ export const EditModal = ({
 
     const onSubmit = (newUser: User) => {
         submitUser(newUser);
-        messageApi.success(
+        message.messageApi.success(
             `Пользователь успешно ${mode === "add" ? "добавлен" : "изменен"}!`
         );
         setOpen(false);
@@ -35,7 +40,6 @@ export const EditModal = ({
 
     return (
         <>
-            {contextHolder}
             <Button
                 icon={mode === "add" ? <PlusOutlined /> : <EditFilled />}
                 onClick={showModal}

@@ -1,2 +1,2 @@
-export { type User } from "./model/types";
+export { type User, isUser } from "./model/types";
 export { UserForm } from "./ui/UserForm";

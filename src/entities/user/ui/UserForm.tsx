@@ -1,4 +1,5 @@
 import {
+    Button,
     DatePicker,
     Form,
     Input,
@@ -8,8 +9,9 @@ import {
 } from "antd";
 import type { User } from "../model/types";
 import classes from "./userForm.module.scss";
-import { SubmitButton } from "shared/ui/SubmitButton";
 import dayjs from "dayjs";
+import { useEffect } from "react";
+import { dateFormat } from "shared/const";
 
 type UserFormProps = {
     onFinish?: FormProps<User>["onFinish"];
@@ -17,31 +19,38 @@ type UserFormProps = {
 };
 
 export const UserForm = ({ onFinish, initialValues }: UserFormProps) => {
-    const [form] = Form.useForm();
+    const [form] = Form.useForm<User>();
     const [messageApi, contextHolder] = message.useMessage();
-
-    const dateFormat: string = "DD.MM.YYYY";
 
     const onFinishFailed: FormProps<User>["onFinishFailed"] = () => {
         messageApi.error(`Форма заполнена неверно`);
     };
+
+    useEffect(() => {
+        return () => {
+            form.resetFields();
+        };
+    });
 
     return (
         <>
             {contextHolder}
             <Form
                 form={form}
-                name="user"
-                labelCol={{ span: 12 }}
+                labelCol={{ span: 8 }}
                 wrapperCol={{ span: 16 }}
                 labelAlign="left"
-                style={{ width: 400 }}
                 initialValues={initialValues}
                 onFinish={onFinish}
                 onFinishFailed={onFinishFailed}
                 autoComplete="off"
                 validateTrigger="onBlur"
+                className={classes["form"]}
             >
+                <Form.Item<User> name="id" hidden>
+                    <Input type="hidden" />
+                </Form.Item>
+
                 <Form.Item<User>
                     label="Имя"
                     name="name"
@@ -82,7 +91,7 @@ export const UserForm = ({ onFinish, initialValues }: UserFormProps) => {
                 </Form.Item>
 
                 <Form.Item<User>
-                    name="registerDate"
+                    name="registrationDate"
                     label="Дата регистрации"
                     rules={[
                         {
@@ -101,8 +110,10 @@ export const UserForm = ({ onFinish, initialValues }: UserFormProps) => {
                     />
                 </Form.Item>
 
-                <Form.Item>
-                    <SubmitButton form={form}>Добавить</SubmitButton>
+                <Form.Item noStyle>
+                    <Button type="primary" htmlType="submit">
+                        Отправить
+                    </Button>
                 </Form.Item>
             </Form>
         </>

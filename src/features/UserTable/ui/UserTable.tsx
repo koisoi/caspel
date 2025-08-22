@@ -60,10 +60,12 @@ export const UserTable = ({
     const [searchQuery, setSearchQuery] = useState<string>("");
 
     const filterData = (user: User) => {
-        let key: keyof User;
-        for (key in user) {
-            if (user[key].toString().includes(searchQuery)) return true;
-        }
+        if (
+            user.name.includes(searchQuery) ||
+            user.age.toString().includes(searchQuery) ||
+            user.registrationDate.format(dateFormat).includes(searchQuery)
+        )
+            return true;
         return false;
     };
 

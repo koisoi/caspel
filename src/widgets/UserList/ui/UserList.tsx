@@ -1,5 +1,4 @@
 import { Flex } from "antd";
-import dayjs from "dayjs";
 import { isUser, type User } from "entities/user";
 import { UserTable } from "features/UserTable";
 import { useContext, useState } from "react";
@@ -12,11 +11,7 @@ export const UserList = () => {
         throw new Error("Message Context not found");
     }
 
-    const [users, setUsers] = useState<User[]>([
-        { id: 0, name: "aaa", age: 20, registrationDate: dayjs() },
-        { id: 1, name: "bbb", age: 21, registrationDate: dayjs() },
-        { id: 2, name: "ccc", age: 22, registrationDate: dayjs() },
-    ]);
+    const [users, setUsers] = useState<User[]>([]);
 
     const addUser = (user: Partial<User>) => {
         const newUser = { ...user, id: users.length };

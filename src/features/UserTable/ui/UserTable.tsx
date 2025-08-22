@@ -1,10 +1,11 @@
 import { Flex, Space, Table, type TableProps } from "antd";
 import type { User } from "entities/user";
-import { Search } from "./Search";
 import { EditModal } from "./EditModal";
 import { DeleteConfirmModal } from "./DeleteConfirmModal";
 import { Dayjs } from "dayjs";
 import { dateFormat } from "shared/const";
+import Search from "antd/es/input/Search";
+import { useState } from "react";
 
 type UserTableProps = {
     data: User[];
@@ -56,15 +57,29 @@ export const UserTable = ({
         },
     ];
 
+    const [searchQuery, setSearchQuery] = useState<string>("");
+
+    const filterData = (user: User) => {
+        let key: keyof User;
+        for (key in user) {
+            if (user[key].toString().includes(searchQuery)) return true;
+        }
+        return false;
+    };
+
+    const onSearch = (input: string) => {
+        setSearchQuery(input);
+    };
+
     return (
         <Flex gap={20} vertical>
             <Flex gap={10}>
-                <Search />
+                <Search placeholder="Поиск" allowClear onSearch={onSearch} />
                 <EditModal mode="add" submitUser={addUser} />
             </Flex>
             <Table<User>
                 columns={columns}
-                dataSource={[...data]}
+                dataSource={data.filter(filterData)}
                 rowKey={({ id }) => id}
                 bordered
             />

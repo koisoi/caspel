@@ -20,12 +20,10 @@ export const UserList = () => {
     };
 
     const editUser = (user: User) => {
-        console.log("editUser: ", user);
         const index = users.findIndex((el) => el.id === user.id);
         if (index === -1) return;
         const newUsers = [...users];
         newUsers[index] = user;
-        console.log("new users: ", newUsers);
         setUsers(newUsers);
     };
 
